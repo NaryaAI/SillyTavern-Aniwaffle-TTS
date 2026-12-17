@@ -1,8 +1,8 @@
 {
-    "display_name": "Example TTS provider (ElevenLabs)",
-    "author": "SillyTavern",
-    "version": "1.0.0",
-    "homePage": "https://github.com/SillyTavern/Extension-TTSProviderExample",
+    "display_name": "Aniwaffle TTS",
+    "author": "Aniwaffle",
+    "version": "0.1.0",
+    "homePage": "https://aniwaffle.com/docs/sillytavern",
     "js": "index.js",
     "loading_order": 100,
     "auto_update": true,
