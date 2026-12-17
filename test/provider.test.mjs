@@ -16,8 +16,9 @@ const hooks = registerHooks({
 
 const registered = new Map();
 let refreshes = 0;
+let pendingMap;
 globalThis.host = {
-    initVoiceMap() { refreshes++; },
+    initVoiceMap() { refreshes++; return pendingMap; },
     registerTtsProvider(name, provider) {
         assert.ok(!registered.has(name));
         registered.set(name, provider);
@@ -151,4 +152,23 @@ test('a cancelled preview cannot play over a newer one and disposal releases aud
     provider.dispose();
     assert.ok(playing[0].paused);
     await assert.rejects(fetch(playing[0].url));
+});
+
+test('Reload only lets ST persist assignments after its voice map has been rebuilt', async t => {
+    const { provider, elements, settings } = await setup(t);
+    settings.voiceMap.Alice = 'Yuki · [v1]';
+    elements.tts_enabled.checked = false;
+    await assert.rejects(provider.onRefreshClick(), /Enable TTS/);
+    elements.tts_enabled.checked = true;
+    const map = Promise.withResolvers();
+    pendingMap = map.promise;
+    t.after(() => { pendingMap = undefined; });
+    let saved = false;
+    const done = provider.onRefreshClick().then(() => { saved = true; });
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(saved, false);
+    map.resolve();
+    await done;
+    assert.equal(saved, true);
+    assert.equal(settings.voiceMap.Alice, 'Yuki · [v1]');
 });

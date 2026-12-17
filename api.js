@@ -26,13 +26,19 @@ async function request(providerRequests, path, signal, body) {
     return response;
 }
 
-function voiceOptions(voices) {
+function voiceOptions(voices, models) {
+    // A mixed workspace can also list Fish and ElevenLabs routes. /voices
+    // advertises the formats of the voice's default model, without a provider
+    // field. Keep routes matching a Waffle model when both lists supply formats.
+    const formats = models.map(model => model.output_formats).filter(list => Array.isArray(list) && list.length);
     const result = new Map();
     for (const voice of voices) {
         const { id, name } = voice ?? {};
         // The host interpolates the ID into an inline preview handler and the label
         // into both HTML and a plain-text option. Keep each safe in both contexts.
         if (typeof id !== 'string' || !/^[a-zA-Z0-9_.:-]+$/.test(id)) continue;
+        if (formats.length && Array.isArray(voice.output_formats)
+            && !formats.some(list => list.every(format => voice.output_formats.includes(format)))) continue;
         const title = String(name ?? '').replaceAll('<', '＜').replaceAll('>', '＞')
             .replaceAll('&', '＆').replace(/\s+/g, ' ').trim() || 'Voice';
         // SillyTavern persists the label, not the voice ID. Always disambiguate
@@ -54,7 +60,7 @@ export async function loadCatalog(providerRequests, signal) {
     const models = modelData.models.filter(model =>
         typeof model?.id === 'string' && model.id.startsWith('waffle:') && typeof model.name === 'string');
     if (!models.length) throw new Error('No Waffle models are available. Try Reload.');
-    const voices = voiceOptions(voiceData.voices);
+    const voices = voiceOptions(voiceData.voices, models);
     if (!voices.length) throw new Error('No Aniwaffle voices are available. Check the workspace and reload.');
     return { models, voices };
 }

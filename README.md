@@ -1,6 +1,6 @@
 # Aniwaffle TTS for SillyTavern
 
-Choose an Aniwaffle voice for each character, listen to a line in your own words, and switch between Flash, Mono and Stereo without copying voice IDs. SillyTavern loads the voices available to your workspace, including your clones.
+Choose an Aniwaffle voice for each character, listen to a line in your own words, and switch between Flash, Mono and Stereo without copying voice IDs. SillyTavern loads the Waffle voices available to your workspace, including your clones.
 
 ## Install
 

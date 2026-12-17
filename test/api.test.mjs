@@ -79,3 +79,14 @@ for (const status of [401, 402, 403, 429, 500]) {
 test('a success status with JSON cannot enter the playback queue', async () => {
     await assert.rejects(synthesize({ send: async () => Response.json({}) }, undefined, flash.id, voice.id, 'Hi'), /audio/);
 });
+
+test('exclude mixed-workspace routes that cannot take a Waffle model', async () => {
+    const pcm = ['pcm_24000', 'pcm_44100', 'pcm_48000'];
+    const { voices } = await loadCatalog(catalog([
+        { ...voice, output_formats: [...pcm, 'aac_44100_128'] },
+        { id: 'eleven', name: 'Nagi · Eleven', output_formats: ['opus_48000_64', 'pcm_44100', 'pcm_24000', 'pcm_16000'] },
+        { id: 'fish', name: 'Nagi · Fish', output_formats: ['pcm_16000', 'pcm_44100', 'opus_48000_64'] },
+        { id: 'clone', name: 'Nagi', output_formats: pcm },
+    ], [{ ...mono, output_formats: [...pcm, 'aac_44100_128'] }, { ...stereo, output_formats: pcm }]));
+    assert.deepEqual(voices.map(item => item.voice_id), [voice.id, 'clone']);
+});

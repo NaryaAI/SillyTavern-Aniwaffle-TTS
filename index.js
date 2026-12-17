@@ -110,8 +110,17 @@ class AniwaffleTtsProvider {
     }
 
     async onRefreshClick() {
+        // The host's Reload handler immediately writes the current dropdowns
+        // into this provider's settings. Rebuild them first, or a previous
+        // provider's assignments can overwrite ours. ST skips this when disabled.
+        if (!this.enabled.checked) throw new Error('Enable TTS before reloading Aniwaffle voices.');
         this.invalidate();
+        const { signal } = this.account;
         await this.checkReady();
+        signal.throwIfAborted();
+        await initVoiceMap();
+        signal.throwIfAborted();
+        if (!this.enabled.checked) throw new Error('Enable TTS before reloading Aniwaffle voices.');
     }
 
     async checkReady() {
@@ -127,9 +136,12 @@ class AniwaffleTtsProvider {
             this.model.replaceChildren(...models.map(item => new Option(item.name, item.id)));
             this.model.disabled = false;
             const selected = chooseModel(models, this.settings.model);
-            this.settings.model = this.model.value = selected.id;
-            SillyTavern.getContext().saveSettingsDebounced();
-            this.status.textContent = `${voices.length} ${voices.length === 1 ? 'voice' : 'voices'} available. Check Enabled to assign voices above.`;
+            this.model.value = selected.id;
+            if (this.settings.model !== selected.id) {
+                this.settings.model = selected.id;
+                SillyTavern.getContext().saveSettingsDebounced();
+            }
+            this.status.textContent = `${voices.length} ${voices.length === 1 ? 'voice' : 'voices'} available.`;
             return voices;
         } catch (error) {
             if (!signal.aborted) {
