@@ -6,7 +6,7 @@ SillyTavern のキャラクターごとに Aniwaffle の声を選べる拡張機
 
 ## インストール
 
-**SillyTavern 1.20.0 以降**、または [API キー付きリクエストに対応した staging ブランチ](https://docs.sillytavern.app/for-contributors/provider-integrations/#build-a-tts-provider-extension) が必要です。リリース版の **1.19.1 以前**をお使いの場合は、[標準の OpenAI Compatible で Aniwaffle を使う手順](https://aniwaffle.com/docs/ja/sillytavern)をご覧ください。
+**SillyTavern 1.20.0 以降**、または [API キー付きリクエストに対応した staging ブランチ](https://docs.sillytavern.app/for-contributors/provider-integrations/#build-a-tts-provider-extension) が必要です。リリース版の **1.19.1 以前**をお使いの場合は、[標準の OpenAI Compatible で Aniwaffle を使う手順](https://aniwaffle.com/docs/ja/sillytavern?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-ja)をご覧ください。
 
 1. SillyTavern で **拡張機能 → 拡張機能をインストール**（Extensions → Install extension）を開きます。
 2. 次の URL を貼り付けてインストールします。
@@ -26,9 +26,9 @@ public/scripts/extensions/third-party/SillyTavern-Aniwaffle-TTS/manifest.json
 ## キャラクターに声を割り当てる
 
 1. **拡張機能 → TTS** を開き、**Enabled** にチェックを入れます。**Select TTS Provider** で **Aniwaffle** を選びます。
-2. [Aniwaffle の API キーを作成](https://aniwaffle.com/app/keys)します。TTS 設定の **API Key** を押し、作成したキーを SillyTavern のキー管理画面で保存します。
+2. [Aniwaffle の API キーを作成](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-ja)します。TTS 設定の **API Key** を押し、作成したキーを SillyTavern のキー管理画面で保存します。
 3. **Model** でモデルを選びます。**Flash** が使える場合は、初回に自動で選択されます。表情豊かな読み上げには **Mono**、声の方向や距離を指定するには **Stereo** をお試しください。
-4. **Voice preview** に試したいセリフを入力します。**Available voices** を開き、ボイス名の横にある再生ボタンを押すと、選択中のモデルで試聴できます。**試聴でもクレジットを消費します。** モデルの体験回数に上限がある場合は、試聴も回数に含まれます。[料金と利用上限](https://aniwaffle.com/docs/ja/api-reference#billing)をご確認ください。
+4. **Voice preview** に試したいセリフを入力します。**Available voices** を開き、ボイス名の横にある再生ボタンを押すと、選択中のモデルで試聴できます。**試聴でもクレジットを消費します。** モデルの体験回数に上限がある場合は、試聴も回数に含まれます。[料金と利用上限](https://aniwaffle.com/docs/ja/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-ja#billing)をご確認ください。
 5. モデル選択欄の上にある **[Default Voice]** で共通のボイスを選びます。別の声で話してほしいキャラクターには、個別にボイスを割り当てます。新しい返答を自動で読み上げるには **Auto Generation** にチェックを入れます。
 
 Studio でボイスを追加したら、TTS 設定の **Reload** を押してください。同名のボイスは名前の末尾にある番号や ID で見分けられます。ボイスの名前を変更したり削除したりした場合は、キャラクターへの割り当ても確認してください。
@@ -49,7 +49,7 @@ TTS 設定で **Skip &lt;tagged&gt; blocks** のチェックを外します。**
 /speak <left:near>こっち。</left:near> <right:far>ここだよ。</right:far>
 ```
 
-ほかの例は [SillyTavern 連携ガイド](https://aniwaffle.com/docs/ja/sillytavern#stereo)をご覧ください。利用できるモデルやタグは[ワークスペースのプラン](https://aniwaffle.com/docs/ja/api-reference#billing)によって異なります。
+ほかの例は [SillyTavern 連携ガイド](https://aniwaffle.com/docs/ja/sillytavern?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-ja#stereo)をご覧ください。利用できるモデルやタグは[ワークスペースのプラン](https://aniwaffle.com/docs/ja/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-ja#billing)によって異なります。
 
 ## API キーと送信データ
 
