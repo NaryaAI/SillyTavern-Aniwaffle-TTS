@@ -1,12 +1,12 @@
 # Aniwaffle TTS for SillyTavern
 
-[日本語](README.ja.md) · [Get an API key](https://aniwaffle.com/app/keys) · [Releases](https://github.com/NaryaAI/SillyTavern-Aniwaffle-TTS/releases)
+[日本語](README.ja.md) · [Get an API key](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-en) · [Releases](https://github.com/NaryaAI/SillyTavern-Aniwaffle-TTS/releases)
 
-The official [Aniwaffle](https://aniwaffle.com) extension for SillyTavern. Choose a voice for each character, listen to a line in your own words, and switch between Flash, Mono and Stereo without copying voice IDs. SillyTavern loads the Waffle voices available to your workspace, including your clones.
+The official [Aniwaffle](https://aniwaffle.com?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-en) extension for SillyTavern. Choose a voice for each character, listen to a line in your own words, and switch between Flash, Mono and Stereo without copying voice IDs. SillyTavern loads the Waffle voices available to your workspace, including your clones.
 
 ## Install
 
-Use SillyTavern **1.20.0 or newer**, or the **staging** branch with [keyed provider requests](https://docs.sillytavern.app/for-contributors/provider-integrations/#build-a-tts-provider-extension). On 1.19.1 release and earlier, use the [OpenAI Compatible setup](https://aniwaffle.com/docs/sillytavern).
+Use SillyTavern **1.20.0 or newer**, or the **staging** branch with [keyed provider requests](https://docs.sillytavern.app/for-contributors/provider-integrations/#build-a-tts-provider-extension). On 1.19.1 release and earlier, use the [OpenAI Compatible setup](https://aniwaffle.com/docs/sillytavern?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-en).
 
 Open **Extensions → Install extension** in SillyTavern. Paste this repository URL, confirm, and reload SillyTavern.
 
@@ -26,9 +26,9 @@ Extract the [release ZIP](https://github.com/NaryaAI/SillyTavern-Aniwaffle-TTS/r
 ## Give a character a voice
 
 1. Open **Extensions → TTS**. Check **Enabled** and select **Aniwaffle**.
-2. [Create an Aniwaffle API key](https://aniwaffle.com/app/keys). Click **API Key** in the TTS panel and save it in SillyTavern's key manager.
+2. [Create an Aniwaffle API key](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-en). Click **API Key** in the TTS panel and save it in SillyTavern's key manager.
 3. Choose a **Model**. The extension selects **Flash** on first use when available. Try **Mono** for fuller expression or **Stereo** for spatial audio.
-4. Edit **Voice preview**, then open **Available voices** and click the play icon next to a voice. Previews use the selected model and [consume credits and may count toward limited trials](https://aniwaffle.com/docs/api-reference#billing).
+4. Edit **Voice preview**, then open **Available voices** and click the play icon next to a voice. Previews use the selected model and [consume credits and may count toward limited trials](https://aniwaffle.com/docs/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-en#billing).
 5. Set **[Default Voice]** above the model selector and pick individual character voices as needed. For automatic playback of new replies, check **Auto Generation**.
 
 With TTS enabled, use **Reload** after adding a voice in Studio. The suffix beside each name distinguishes voices with the same name. After renaming or removing a voice, check its character assignments.
@@ -47,7 +47,7 @@ With **Stereo** selected and headphones on, try a near voice on the left followe
 /speak <left:near>こっち。</left:near> <right:far>ここだよ。</right:far>
 ```
 
-See the [Aniwaffle guide](https://aniwaffle.com/docs/sillytavern#stereo) for more examples. Check your workspace's [model and tag limits](https://aniwaffle.com/docs/api-reference) if a sample fails.
+See the [Aniwaffle guide](https://aniwaffle.com/docs/sillytavern?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-en#stereo) for more examples. Check your workspace's [model and tag limits](https://aniwaffle.com/docs/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-en) if a sample fails.
 
 ## Data and troubleshooting
 
