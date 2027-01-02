@@ -26,6 +26,13 @@ test('use a saved model, then Flash, then another available mono model', () => {
     assert.equal(chooseModel([stereo]), stereo);
 });
 
+test('keep the two-channel model when the list names it by its other ID', () => {
+    const asmr = { name: 'Waffle ASMR 1.0', id: 'waffle:1.0-asmr', channels: 2 };
+    assert.equal(chooseModel([mono, flash, asmr], stereo.id), asmr);
+    assert.equal(chooseModel([mono, flash, stereo], asmr.id), stereo);
+    assert.equal(chooseModel([mono, flash], stereo.id), flash);
+});
+
 test('discover voices by name, keep duplicate names distinct, reject unsafe preview IDs', async () => {
     const result = await loadCatalog(catalog([
         voice, voice, { id: 'my_clone', name: 'Nagi' },

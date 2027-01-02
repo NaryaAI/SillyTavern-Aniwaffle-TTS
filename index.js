@@ -25,9 +25,9 @@ class AniwaffleTtsProvider {
                 value="おかえり。待ってたよ！" autocomplete="off">
             <small>Play this line in Available voices. Each preview uses credits and may use a model trial.</small>
             <details>
-                <summary>Emotion and stereo tags</summary>
+                <summary>Emotion and position tags</summary>
                 <p><code>&lt;happy&gt;おかえり！&lt;/happy&gt;</code></p>
-                <p>Try this line with Stereo and headphones.</p>
+                <p>Try this line with Waffle ASMR and headphones.</p>
                 <p><code>&lt;left:near&gt;こっち。&lt;/left:near&gt; &lt;right:far&gt;ここだよ。&lt;/right:far&gt;</code></p>
                 <small>Uncheck “Skip &lt;tagged&gt; blocks”. If you narrate only quotes, put the tags inside the quotes.
                 <a href="https://aniwaffle.com/docs/sillytavern#stereo" target="_blank" rel="noopener noreferrer">Tag guide</a></small>

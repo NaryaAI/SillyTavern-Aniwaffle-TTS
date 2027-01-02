@@ -27,7 +27,7 @@ Extract the [release ZIP](https://github.com/NaryaAI/SillyTavern-Aniwaffle-TTS/r
 
 1. Open **Extensions → TTS**. Check **Enabled** and select **Aniwaffle**.
 2. [Create an Aniwaffle API key](https://aniwaffle.com/app/keys?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-en). Click **API Key** in the TTS panel and save it in SillyTavern's key manager.
-3. Choose a **Model**. The extension selects **Flash** on first use when available. Try **Mono** for fuller expression or **Stereo** for spatial audio.
+3. Choose a **Model**. The extension selects **Flash** on first use when available. Try **Mono** for fuller expression or **ASMR** for spatial audio.
 4. Edit **Voice preview**, then open **Available voices** and click the play icon next to a voice. Previews use the selected model and [consume credits and may count toward limited trials](https://aniwaffle.com/docs/api-reference?utm_source=github&utm_medium=referral&utm_campaign=integration-sillytavern-en#billing).
 5. Set **[Default Voice]** above the model selector and pick individual character voices as needed. For automatic playback of new replies, check **Auto Generation**.
 
@@ -41,7 +41,7 @@ Uncheck **Skip &lt;tagged&gt; blocks**. If **Only narrate "quotes"** is enabled,
 /speak <happy>おかえり！</happy> ずっと待ってたよ。
 ```
 
-With **Stereo** selected and headphones on, try a near voice on the left followed by a distant voice on the right.
+With **ASMR** selected and headphones on, try a near voice on the left followed by a distant voice on the right.
 
 ```text
 /speak <left:near>こっち。</left:near> <right:far>ここだよ。</right:far>

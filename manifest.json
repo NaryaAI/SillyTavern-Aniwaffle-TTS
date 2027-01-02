@@ -1,7 +1,7 @@
 {
     "display_name": "Aniwaffle TTS",
     "author": "Aniwaffle",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "homePage": "https://github.com/NaryaAI/SillyTavern-Aniwaffle-TTS",
     "js": "index.js",
     "loading_order": 100,

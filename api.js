@@ -65,8 +65,12 @@ export async function loadCatalog(providerRequests, signal) {
     return { models, voices };
 }
 
+// The two-channel model has had two IDs. Keep it selected when the list names it by the other one.
+const TWO_CHANNEL_IDS = ['waffle:0.1-stereo-preview', 'waffle:1.0-asmr'];
+
 export function chooseModel(models, saved) {
     return models.find(model => model.id === saved)
+        ?? (TWO_CHANNEL_IDS.includes(saved) ? models.find(model => TWO_CHANNEL_IDS.includes(model.id)) : undefined)
         ?? models.find(model => model.id.includes('-flash'))
         ?? models.find(model => model.channels === 1)
         ?? models[0];
